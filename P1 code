@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osto.one - One Stop Cybersecurity for New Age Businesses</title>
+    <meta name="description" content="Next-gen cybersecurity for SMBs and enterprises with unified endpoint, network, and cloud protection. SOC 2 Type II & ISO 27001 certified.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-navy': '#2E5077',
+                        'aqua-teal': '#4DA1A9',
+                        'mint-blue': '#79D7BE',
+                        'soft-white': '#F6F4F0'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'poppins': ['Poppins', 'sans-serif']
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                        'xl': '24px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dark .glassmorphism {
+            background: rgba(46, 80, 119, 0.2);
+            border: 1px solid rgba(125, 215, 190, 0.3);
+        }
+        
+        .glow-border {
+            box-shadow: 0 0 20px rgba(77, 161, 169, 0.4);
+        }
+        
+        .dark .glow-border {
+            box-shadow: 0 0 30px rgba(125, 215, 190, 0.6);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #2E5077 0%, #4DA1A9 50%, #79D7BE 100%);
+        }
+        
+        .floating-particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(125, 215, 190, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+        }
+        
+        .typing-effect {
+            border-right: 2px solid #4DA1A9;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(77, 161, 169, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(77, 161, 169, 0.8); }
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-fill {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            animation: progress 3s ease-out forwards;
+        }
+        
+        @keyframes progress {
+            to { stroke-dashoffset: 28.3; }
+        }
+        
+        .slide-in {
+            transform: translateX(-100%);
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes slideIn {
+            to { transform: translateX(0); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 350px;
+            max-height: 500px;
+            z-index: 1001;
+        }
+        
+        .security-score {
+            background: conic-gradient(from 0deg, #79D7BE 0deg, #4DA1A9 300deg, #2E5077 360deg);
+            border-radius: 50%;
+            padding: 4px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+        
+        .nav-active {
+            background: rgba(77, 161, 169, 0.2);
+            border-bottom: 2px solid #4DA1A9;
+        }
+    </style>
+</head>
+<body class="font-inter bg-soft-white dark:bg-deep-navy text-gray-900 dark:text-soft-white transition-all duration-300">
+    <!-- Floating Particles Background -->
+    <div class="floating-particles">
+        <div class="particle w-2 h-2" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="particle w-3 h-3" style="top: 20%; left: 80%; animation-delay: 1s;"></div>
+        <div class="particle w-1 h-1" style="top: 60%; left: 20%; animation-delay: 2s;"></div>
+        <div class="particle w-2 h-2" style="top: 80%; left: 70%; animation-delay: 3s;"></div>
+        <div class="particle w-1 h-1" style="top: 40%; left: 90%; animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glassmorphism">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold font-poppins gradient-bg bg-clip-text text-transparent">
+                        Osto.one
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showPage('home')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-teal transition-colors" data-page="home">Home</button>
+                    <button onclick="showPage('endpoint')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-teal transition-colors" data-page="endpoint">Endpoint</button>
+                    <button onclick="showPage('network')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-teal transition-colors" data-page="network">Network</button>
+                    <button onclick="showPage('cloud')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-teal transition-colors" data-page="cloud">Cloud</button>
+                    <button onclick="showPage('compliance')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-teal transition-colors" data-page="compliance">Compliance</button>
+                    <button onclick="showPage('about')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-teal transition-colors" data-page="about">About</button>
+                    <button onclick="showPage('demo')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-teal transition-colors" data-page="demo">Demo</button>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline"></i>
+                    </button>
+                    <button onclick="showPage('demo')" class="bg-aqua-teal hover:bg-mint-blue text-white px-4 py-2 rounded-lg font-medium transition-all pulse-glow">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Home Page -->
+        <div id="home-page" class="page">
+            <!-- Hero Section -->
+            <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 gradient-bg opacity-10"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+                    <div class="fade-in">
+                        <h1 class="text-5xl md:text-7xl font-bold font-poppins mb-6">
+                            Get Started in 
+                            <span class="gradient-bg bg-clip-text text-transparent glow-border">9 Minutes</span>
+                        </h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-80">
+                            One Stop Cybersecurity product for New Age Businesses
+                        </p>
+                        <p class="text-lg mb-12 max-w-2xl mx-auto">
+                            Deliver next-gen cybersecurity for SMBs and enterprises with unified endpoint, network, and cloud protection.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+                            <button onclick="showPage('demo')" class="bg-aqua-teal hover:bg-mint-blue text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all pulse-glow">
+                                <i class="fas fa-rocket mr-2"></i>Request Demo
+                            </button>
+                            <button onclick="showPage('about')" class="glassmorphism hover:glow-border text-aqua-teal px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                                <i class="fas fa-phone mr-2"></i>Contact Sales
+                            </button>
+                        </div>
+                        
+                        <!-- Certifications -->
+                        <div class="flex flex-wrap justify-center gap-8 mb-16">
+                            <div class="glassmorphism px-6 py-3 rounded-lg">
+                                <i class="fas fa-shield-alt text-aqua-teal mr-2"></i>
+                                SOC 2 Type II
+                            </div>
+                            <div class="glassmorphism px-6 py-3 rounded-lg">
+                                <i class="fas fa-certificate text-mint-blue mr-2"></i>
+                                ISO 27001
+                            </div>
+                            <div class="glassmorphism px-6 py-3 rounded-lg">
+                                <i class="fas fa-users text-aqua-teal mr-2"></i>
+                                10K+ Protected
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Premium Feature Card -->
+            <section class="py-20">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="glassmorphism rounded-3xl p-8 md:p-12 glow-border relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 gradient-bg opacity-20 rounded-full blur-3xl"></div>
+                        
+                        <div class="text-center mb-8">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-xl glassmorphism flex items-center justify-center">
+                                <i class="fas fa-star text-2xl text-aqua-teal"></i>
+                            </div>
+                            <h2 class="text-4xl font-bold font-poppins mb-4">
+                                Unlock Limitless Productivity 🚀
+                            </h2>
+                            <p class="text-xl typing-effect" id="dynamic-subtitle">AI-Powered Insights</p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                            <div class="feature-item glassmorphism p-6 rounded-xl hover:glow-border transition-all cursor-pointer" onclick="showFeaturePopup('ai')">
+                                <i class="fas fa-brain text-aqua-teal text-2xl mb-3"></i>
+                                <h3 class="font-semibold mb-2">🔮 AI-Driven Personalization</h3>
+                                <p class="text-sm opacity-80">Smart threat detection with machine learning</p>
+                            </div>
+                            <div class="feature-item glassmorphism p-6 rounded-xl hover:glow-border transition-all cursor-pointer" onclick="showFeaturePopup('analytics')">
+                                <i class="fas fa-chart-line text-mint-blue text-2xl mb-3"></i>
+                                <h3 class="font-semibold mb-2">⚡ Real-time Analytics</h3>
+                                <p class="text-sm opacity-80">Live security monitoring and insights</p>
+                            </div>
+                            <div class="feature-item glassmorphism p-6 rounded-xl hover:glow-border transition-all cursor-pointer" onclick="showFeaturePopup('security')">
+                                <i class="fas fa-shield-alt text-aqua-teal text-2xl mb-3"></i>
+                                <h3 class="font-semibold mb-2">🛡 Zero-Trust Security</h3>
+                                <p class="text-sm opacity-80">Never trust, always verify approach</p>
+                            </div>
+                            <div class="feature-item glassmorphism p-6 rounded-xl hover:glow-border transition-all cursor-pointer" onclick="showFeaturePopup('cloud')">
+                                <i class="fas fa-cloud text-mint-blue text-2xl mb-3"></i>
+                                <h3 class="font-semibold mb-2">🌐 Global Cloud Access</h3>
+                                <p class="text-sm opacity-80">Secure access from anywhere</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button onclick="showPage('demo')" class="bg-aqua-teal hover:bg-mint-blue text-white px-8 py-3 rounded-lg font-medium transition-all pulse-glow">
+                                Get Started Free →
+                            </button>
+                            <button onclick="showVideoModal()" class="glassmorphism hover:glow-border text-aqua-teal px-8 py-3 rounded-lg font-medium transition-all">
+                                Watch Demo 🎥
+                            </button>
+                        </div>
+                        
+                        <!-- Progress Ring -->
+                        <div class="absolute bottom-4 right-4">
+                            <div class="relative w-16 h-16">
+                                <svg class="progress-ring w-16 h-16">
+                                    <circle cx="32" cy="32" r="28" stroke="rgba(77, 161, 169, 0.2)" stroke-width="4" fill="none"/>
+                                    <circle cx="32" cy="32" r="28" stroke="#4DA1A9" stroke-width="4" fill="none" class="progress-ring-fill"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center text-xs font-bold">99.9%</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Achievement Badge -->
+                        <div class="absolute top-4 right-4 glassmorphism px-3 py-1 rounded-full text-sm">
+                            🏆 Top SaaS 2025
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing Section -->
+            <section class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold font-poppins mb-4">Simple, Transparent Pricing</h2>
+                        <p class="text-xl opacity-80 mb-8">Choose the perfect plan for your business</p>
+                        
+                        <div class="inline-flex glassmorphism rounded-lg p-1">
+                            <button id="monthly-toggle" onclick="togglePricing('monthly')" class="px-6 py-2 rounded-md bg-aqua-teal text-white font-medium transition-all">Monthly</button>
+                            <button id="yearly-toggle" onclick="togglePricing('yearly')" class="px-6 py-2 rounded-md font-medium transition-all">Yearly</button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Basic Plan -->
+                        <div class="glassmorphism rounded-2xl p-8 hover:glow-border transition-all">
+                            <h3 class="text-2xl font-bold mb-4">Basic</h3>
+                            <div class="mb-6">
+                                <span class="text-4xl font-bold monthly-price">$29</span>
+                                <span class="text-4xl font-bold yearly-price hidden">$290</span>
+                                <span class="text-lg opacity-80 monthly-price">/month</span>
+                                <span class="text-lg opacity-80 yearly-price hidden">/year</span>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Up to 50 endpoints</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Basic threat detection</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Email support</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Monthly reports</li>
+                            </ul>
+                            <button class="w-full glassmorphism hover:bg-aqua-teal hover:text-white py-3 rounded-lg font-medium transition-all">
+                                Get Started
+                            </button>
+                        </div>
+                        
+                        <!-- Pro Plan (Highlighted) -->
+                        <div class="glassmorphism rounded-2xl p-8 glow-border transform scale-105 relative">
+                            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-aqua-teal text-white px-4 py-1 rounded-full text-sm font-medium">
+                                Most Popular
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">Pro</h3>
+                            <div class="mb-6">
+                                <span class="text-4xl font-bold monthly-price">$99</span>
+                                <span class="text-4xl font-bold yearly-price hidden">$990</span>
+                                <span class="text-lg opacity-80 monthly-price">/month</span>
+                                <span class="text-lg opacity-80 yearly-price hidden">/year</span>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Up to 500 endpoints</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Advanced AI detection</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>24/7 support</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Real-time alerts</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>VAPT included</li>
+                            </ul>
+                            <button class="w-full bg-aqua-teal hover:bg-mint-blue text-white py-3 rounded-lg font-medium transition-all pulse-glow">
+                                Get Started
+                            </button>
+                        </div>
+                        
+                        <!-- Enterprise Plan -->
+                        <div class="glassmorphism rounded-2xl p-8 hover:glow-border transition-all">
+                            <h3 class="text-2xl font-bold mb-4">Enterprise</h3>
+                            <div class="mb-6">
+                                <span class="text-4xl font-bold">Custom</span>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Unlimited endpoints</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Custom integrations</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>Dedicated support</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>SLA guarantee</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-3"></i>On-premise options</li>
+                            </ul>
+                            <button onclick="showPage('about')" class="w-full glassmorphism hover:bg-aqua-teal hover:text-white py-3 rounded-lg font-medium transition-all">
+                                Contact Sales
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Endpoint Security Page -->
+        <div id="endpoint-page" class="page hidden">
+            <section class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl font-bold font-poppins mb-6">Endpoint Security</h1>
+                        <p class="text-xl opacity-80 max-w-3xl mx-auto">
+                            Comprehensive protection for all your devices with advanced threat detection and response
+                        </p>
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-2 gap-12 items-center mb-20">
+                        <div>
+                            <h2 class="text-3xl font-bold mb-6">Advanced Features</h2>
+                            <div class="space-y-6">
+                                <div class="glassmorphism p-6 rounded-xl">
+                                    <i class="fas fa-virus text-aqua-teal text-2xl mb-3"></i>
+                                    <h3 class="text-xl font-semibold mb-2">Next-Gen Antimalware</h3>
+                                    <p class="opacity-80">AI-powered malware detection with behavioral analysis and real-time protection</p>
+                                </div>
+                                <div class="glassmorphism p-6 rounded-xl">
+                                    <i class="fas fa-laptop text-mint-blue text-2xl mb-3"></i>
+                                    <h3 class="text-xl font-semibold mb-2">Device Control</h3>
+                                    <p class="opacity-80">Comprehensive USB and peripheral device management with policy enforcement</p>
+                                </div>
+                                <div class="glassmorphism p-6 rounded-xl">
+                                    <i class="fas fa-shield-virus text-aqua-teal text-2xl mb-3"></i>
+                                    <h3 class="text-xl font-semibold mb-2">Data Loss Prevention</h3>
+                                    <p class="opacity-80">Prevent sensitive data exfiltration with intelligent content inspection</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glassmorphism p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-6 text-center">Live Dashboard</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center p-4 bg-black bg-opacity-20 rounded-lg">
+                                    <span>Protected Endpoints</span>
+                                    <span class="text-aqua-teal font-bold">1,247</span>
+                                </div>
+                                <div class="flex justify-between items-center p-4 bg-black bg-opacity-20 rounded-lg">
+                                    <span>Threats Blocked (24h)</span>
+                                    <span class="text-mint-blue font-bold">89</span>
+                                </div>
+                                <div class="flex justify-between items-center p-4 bg-black bg-opacity-20 rounded-lg">
+                                    <span>Security Score</span>
+                                    <span class="text-green-400 font-bold">98.5%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-aqua-teal to-mint-blue h-2 rounded-full" style="width: 98.5%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="showPage('demo')" class="bg-aqua-teal hover:bg-mint-blue text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all pulse-glow">
+                            Try Endpoint Security Free
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Network Security Page -->
+        <div id="network-page" class="page hidden">
+            <section class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl font-bold font-poppins mb-6">Network Security</h1>
+                        <p class="text-xl opacity-80 max-w-3xl mx-auto">
+                            Zero Trust Network Access with advanced threat detection and intelligent web filtering
+                        </p>
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-3 gap-8 mb-20">
+                        <div class="glassmorphism p-8 rounded-2xl hover:glow-border transition-all">
+                            <i class="fas fa-network-wired text-aqua-teal text-4xl mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-4">Zero Trust Network Access</h3>
+                            <p class="opacity-80 mb-6">Secure remote access with identity-based authentication and continuous verification</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-2"></i>Multi-factor authentication</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-2"></i>Conditional access policies</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-2"></i>Real-time risk assessment</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="glassmorphism p-8 rounded-2xl hover:glow-border transition-all">
+                            <i class="fas fa-search text-mint-blue text-4xl mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-4">Threat Detection</h3>
+                            <p class="opacity-80 mb-6">AI-powered network monitoring with behavioral analysis and automated response</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center"><i class="fas fa-check text-mint-blue mr-2"></i>Anomaly detection</li>
+                                <li class="flex items-center"><i class="fas fa-check text-mint-blue mr-2"></i>Threat intelligence feeds</li>
+                                <li class="flex items-center"><i class="fas fa-check text-mint-blue mr-2"></i>Automated containment</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="glassmorphism p-8 rounded-2xl hover:glow-border transition-all">
+                            <i class="fas fa-filter text-aqua-teal text-4xl mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-4">Web Filtering</h3>
+                            <p class="opacity-80 mb-6">Intelligent content filtering with real-time URL analysis and policy enforcement</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-2"></i>Category-based blocking</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-2"></i>SSL inspection</li>
+                                <li class="flex items-center"><i class="fas fa-check text-aqua-teal mr-2"></i>Custom policies</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive Traffic Visualization -->
+                    <div class="glassmorphism p-8 rounded-2xl mb-20">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Live Network Traffic</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                            <div class="p-4">
+                                <div class="w-16 h-16 mx-auto mb-2 rounded-full bg-green-500 flex items-center justify-center text-white font-bold">
+                                    <span id="safe-traffic">847</span>
+                                </div>
+                                <p class="text-sm">Safe Connections</p>
+                            </div>
+                            <div class="p-4">
+                                <div class="w-16 h-16 mx-auto mb-2 rounded-full bg-red-500 flex items-center justify-center text-white font-bold">
+                                    <span id="blocked-traffic">23</span>
+                                </div>
+                                <p class="text-sm">Blocked Threats</p>
+                            </div>
+                            <div class="p-4">
+                                <div class="w-16 h-16 mx-auto mb-2 rounded-full bg-yellow-500 flex items-center justify-center text-white font-bold">
+                                    <span id="suspicious-traffic">5</span>
+                                </div>
+                                <p class="text-sm">Under Review</p>
+                            </div>
+                            <div class="p-4">
+                                <div class="w-16 h-16 mx-auto mb-2 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">
+                                    <span id="total-bandwidth">2.4GB</span>
+                                </div>
+                                <p class="text-sm">Total Bandwidth</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="showPage('demo')" class="bg-aqua-teal hover:bg-mint-blue text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all pulse-glow">
+                            Experience Network Security
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Cloud Security Page -->
+        <div id="cloud-page" class="page hidden">
+            <section class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl font-bold font-poppins mb-6">Cloud Security</h1>
+                        <p class="text-xl opacity-80 max-w-3xl mx-auto">
+                            Comprehensive cloud protection with AI-powered posture management and continuous monitoring
+                        </p>
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-3 gap-8 mb-20">
+                        <div class="glassmorphism p-8 rounded-2xl">
+                            <i class="fas fa-layer-group text-aqua-teal text-4xl mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-4">App Layer Security</h3>
+                            <p class="opacity-80">Application-level protection with runtime security and vulnerability scanning</p>
+                        </div>
+                        <div class="glassmorphism p-8 rounded-2xl">
+                            <i class="fas fa-radar text-mint-blue text-4xl mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-4">Security Scanners</h3>
+                            <p class="opacity-80">Automated vulnerability assessment and compliance checking across cloud infrastructure</p>
+                        </div>
+                        <div class="glassmorphism p-8 rounded-2xl">
+                            <i class="fas fa-cog text-aqua-teal text-4xl mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-4">Posture Management</h3>
+                            <p class="opacity-80">Continuous security posture assessment with AI-driven recommendations</p>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Security Posture Management Demo -->
+                    <div class="glassmorphism p-8 rounded-2xl mb-20">
+                        <h3 class="text-2xl font-bold mb-6 text-center">AI Security Posture Management</h3>
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold mb-4">Security Score Analysis</h4>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center">
+                                        <span>Identity Management</span>
+                                        <div class="flex items-center">
+                                            <div class="w-32 bg-gray-300 dark:bg-gray-700 rounded-full h-2 mr-3">
+                                                <div class="bg-green-500 h-2 rounded-full" style="width: 95%"></div>
+                                            </div>
+                                            <span class="text-green-500 font-bold">95%</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Network Security</span>
+                                        <div class="flex items-center">
+                                            <div class="w-32 bg-gray-300 dark:bg-gray-700 rounded-full h-2 mr-3">
+                                                <div class="bg-yellow-500 h-2 rounded-full" style="width: 78%"></div>
+                                            </div>
+                                            <span class="text-yellow-500 font-bold">78%</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Data Protection</span>
+                                        <div class="flex items-center">
+                                            <div class="w-32 bg-gray-300 dark:bg-gray-700 rounded-full h-2 mr-3">
+                                                <div class="bg-green-500 h-2 rounded-full" style="width: 92%"></div>
+                                            </div>
+                                            <span class="text-green-500 font-bold">92%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button onclick="runSecurityScan()" class="mt-6 bg-aqua-teal hover:bg-mint-blue text-white px-6 py-3 rounded-lg font-medium transition-all">
+                                    <i class="fas fa-play mr-2"></i>Run Security Scan
+                                </button>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-semibold mb-4">AI Recommendations</h4>
+                                <div id="ai-recommendations" class="space-y-3">
+                                    <div class="glassmorphism p-4 rounded-lg">
+                                        <div class="flex items-start">
+                                            <i class="fas fa-exclamation-triangle text-yellow-500 mr-3 mt-1"></i>
+                                            <div>
+                                                <p class="font-medium">Medium Priority</p>
+                                                <p class="text-sm opacity-80">Enable MFA for 15 additional admin accounts</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="glassmorphism p-4 rounded-lg">
+                                        <div class="flex items-start">
+                                            <i class="fas fa-info-circle text-blue-500 mr-3 mt-1"></i>
+                                            <div>
+                                                <p class="font-medium">Low Priority</p>
+                                                <p class="text-sm opacity-80">Update security group rules for better segmentation</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="showPage('demo')" class="bg-aqua-teal hover:bg-mint-blue text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all pulse-glow">
+                            Start Cloud Security Assessment
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Compliance & VAPT Page -->
+        <div id="compliance-page" class="page hidden">
+            <section class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl font-bold font-poppins mb-6">Compliance & VAPT</h1>
+                        <p class="text-xl opacity-80 max-w-3xl mx-auto">
+                            Comprehensive compliance management and vulnerability assessment & penetration testing services
+                        </p>
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-2 gap-12 mb-20">
+                        <!-- Security Questionnaire -->
+                        <div class="glassmorphism p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-6">Security Assessment</h3>
+                            <form id="security-assessment" onsubmit="generateSecurityScore(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Company Size</label>
+                                    <select class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base">
+                                        <option value="1-50">1-50 employees</option>
+                                        <option value="51-200">51-200 employees</option>
+                                        <option value="201-1000">201-1000 employees</option>
+                                        <option value="1000+">1000+ employees</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Current Security Tools</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="mr-2" value="antivirus">
+                                            <span>Antivirus Software</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="mr-2" value="firewall">
+                                            <span>Firewall</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="mr-2" value="siem">
+                                            <span>SIEM Solution</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="mr-2" value="backup">
+                                            <span>Backup & Recovery</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Compliance Requirements</label>
+                                    <select class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base">
+                                        <option value="none">No specific requirements</option>
+                                        <option value="gdpr">GDPR</option>
+                                        <option value="hipaa">HIPAA</option>
+                                        <option value="soc2">SOC 2</option>
+                                        <option value="iso27001">ISO 27001</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full bg-aqua-teal hover:bg-mint-blue text-white py-3 rounded-lg font-medium transition-all">
+                                    Generate Security Score
+                                </button>
+                            </form>
+                            
+                            <div id="security-score-result" class="hidden mt-6 p-6 glassmorphism rounded-lg">
+                                <div class="text-center">
+                                    <div class="security-score w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                                        <div class="text-center">
+                                            <div id="score-value" class="text-2xl font-bold text-white">85</div>
+                                            <div class="text-xs text-white">Score</div>
+                                        </div>
+                                    </div>
+                                    <h4 class="text-lg font-semibold mb-2">Your Security Score</h4>
+                                    <p id="score-description" class="text-sm opacity-80"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- VAPT Services -->
+                        <div class="glassmorphism p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-6">VAPT Services</h3>
+                            <div class="space-y-6">
+                                <div class="border-l-4 border-aqua-teal pl-4">
+                                    <h4 class="font-semibold">Vulnerability Assessment</h4>
+                                    <p class="text-sm opacity-80">Comprehensive scanning and identification of security vulnerabilities</p>
+                                </div>
+                                <div class="border-l-4 border-mint-blue pl-4">
+                                    <h4 class="font-semibold">Penetration Testing</h4>
+                                    <p class="text-sm opacity-80">Ethical hacking to test your defenses against real-world attacks</p>
+                                </div>
+                                <div class="border-l-4 border-aqua-teal pl-4">
+                                    <h4 class="font-semibold">Compliance Auditing</h4>
+                                    <p class="text-sm opacity-80">Regular audits to ensure ongoing compliance with industry standards</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 p-4 bg-gradient-to-r from-aqua-teal to-mint-blue rounded-lg text-white">
+                                <h4 class="font-bold mb-2">Next VAPT Schedule</h4>
+                                <p class="text-sm">Annual penetration test: March 15, 2025</p>
+                                <p class="text-sm">Quarterly vulnerability scan: Every 3 months</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Compliance Frameworks -->
+                    <div class="grid md:grid-cols-4 gap-6 mb-20">
+                        <div class="glassmorphism p-6 rounded-xl text-center hover:glow-border transition-all">
+                            <i class="fas fa-shield-alt text-aqua-teal text-3xl mb-3"></i>
+                            <h4 class="font-bold">SOC 2 Type II</h4>
+                            <p class="text-sm opacity-80 mt-2">Security controls audit</p>
+                        </div>
+                        <div class="glassmorphism p-6 rounded-xl text-center hover:glow-border transition-all">
+                            <i class="fas fa-certificate text-mint-blue text-3xl mb-3"></i>
+                            <h4 class="font-bold">ISO 27001</h4>
+                            <p class="text-sm opacity-80 mt-2">Information security management</p>
+                        </div>
+                        <div class="glassmorphism p-6 rounded-xl text-center hover:glow-border transition-all">
+                            <i class="fas fa-globe text-aqua-teal text-3xl mb-3"></i>
+                            <h4 class="font-bold">GDPR</h4>
+                            <p class="text-sm opacity-80 mt-2">Data protection regulation</p>
+                        </div>
+                        <div class="glassmorphism p-6 rounded-xl text-center hover:glow-border transition-all">
+                            <i class="fas fa-heartbeat text-mint-blue text-3xl mb-3"></i>
+                            <h4 class="font-bold">HIPAA</h4>
+                            <p class="text-sm opacity-80 mt-2">Healthcare data protection</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="showPage('demo')" class="bg-aqua-teal hover:bg-mint-blue text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all pulse-glow">
+                            Schedule VAPT Assessment
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Us Page -->
+        <div id="about-page" class="page hidden">
+            <section class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl font-bold font-poppins mb-6">About Osto.one</h1>
+                        <p class="text-xl opacity-80 max-w-3xl mx-auto">
+                            We're on a mission to deliver next-gen cybersecurity for SMBs and enterprises with unified endpoint, network, and cloud protection.
+                        </p>
+                    </div>
+                    
+                    <!-- Team Profiles -->
+                    <div class="grid lg:grid-cols-2 gap-12 mb-20">
+                        <div class="glassmorphism p-8 rounded-2xl text-center">
+                            <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-aqua-teal to-mint-blue flex items-center justify-center">
+                                <i class="fas fa-user text-4xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Karmesh Gupta</h3>
+                            <p class="text-aqua-teal font-medium mb-4">CEO & Co-Founder</p>
+                            <p class="opacity-80">
+                                Visionary leader with 15+ years in cybersecurity, driving innovation in enterprise security solutions and building world-class security teams.
+                            </p>
+                        </div>
+                        
+                        <div class="glassmorphism p-8 rounded-2xl text-center">
+                            <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-mint-blue to-aqua-teal flex items-center justify-center">
+                                <i class="fas fa-user text-4xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Praveen Gupta</h3>
+                            <p class="text-mint-blue font-medium mb-4">CTO & Co-Founder</p>
+                            <p class="opacity-80">
+                                Technical architect with deep expertise in AI/ML security applications, leading our technology innovation and product development.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Company Stats -->
+                    <div class="grid md:grid-cols-4 gap-8 mb-20">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-aqua-teal mb-2">10,000+</div>
+                            <p class="opacity-80">Customers Protected</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-mint-blue mb-2">50M+</div>
+                            <p class="opacity-80">Threats Blocked</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-aqua-teal mb-2">99.99%</div>
+                            <p class="opacity-80">Uptime SLA</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-mint-blue mb-2">24/7</div>
+                            <p class="opacity-80">Security Monitoring</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="glassmorphism p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Get In Touch</h3>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-semibold mb-4">Support & General Inquiries</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-envelope text-aqua-teal mr-3"></i>
+                                        <a href="mailto:help@osto.one" class="hover:text-aqua-teal transition-colors">help@osto.one</a>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-phone text-aqua-teal mr-3"></i>
+                                        <span>+1 (555) 123-4567</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-clock text-aqua-teal mr-3"></i>
+                                        <span>24/7 Support Available</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-4">Billing & Finance</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-envelope text-mint-blue mr-3"></i>
+                                        <a href="mailto:finance@osto.one" class="hover:text-mint-blue transition-colors">finance@osto.one</a>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-credit-card text-mint-blue mr-3"></i>
+                                        <span>Billing Support</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-file-invoice text-mint-blue mr-3"></i>
+                                        <span>Invoice Management</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Demo/Trial Page -->
+        <div id="demo-page" class="page hidden">
+            <section class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl font-bold font-poppins mb-6">Get Started Today</h1>
+                        <p class="text-xl opacity-80 max-w-3xl mx-auto">
+                            Experience the power of Osto.one cybersecurity. Schedule a demo or start your free trial.
+                        </p>
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <!-- Demo Scheduling -->
+                        <div class="glassmorphism p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-6">Schedule a Demo</h3>
+                            <form id="demo-form" onsubmit="scheduleDemo(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Full Name *</label>
+                                    <input type="text" required class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base" placeholder="John Doe">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Work Email *</label>
+                                    <input type="email" required class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base" placeholder="john@company.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Company Name *</label>
+                                    <input type="text" required class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base" placeholder="Acme Corp">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Phone Number</label>
+                                    <input type="tel" class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base" placeholder="+1 (555) 123-4567">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Preferred Date</label>
+                                    <input type="date" class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Preferred Time</label>
+                                    <select class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base">
+                                        <option value="9am">9:00 AM</option>
+                                        <option value="10am">10:00 AM</option>
+                                        <option value="11am">11:00 AM</option>
+                                        <option value="2pm">2:00 PM</option>
+                                        <option value="3pm">3:00 PM</option>
+                                        <option value="4pm">4:00 PM</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full bg-aqua-teal hover:bg-mint-blue text-white py-3 rounded-lg font-medium transition-all pulse-glow">
+                                    Schedule Demo
+                                </button>
+                            </form>
+                            
+                            <div id="demo-confirmation" class="hidden mt-6 p-6 glassmorphism rounded-lg text-center">
+                                <i class="fas fa-check-circle text-green-500 text-4xl mb-4"></i>
+                                <h4 class="text-lg font-semibold mb-2">Demo Scheduled!</h4>
+                                <p class="text-sm opacity-80">We'll send you a calendar invite shortly. Thank you for your interest in Osto.one!</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Free Trial -->
+                        <div class="glassmorphism p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-6">Start Free Trial</h3>
+                            <div class="text-center mb-6">
+                                <div class="text-4xl font-bold text-aqua-teal mb-2">14 Days</div>
+                                <p class="opacity-80">Free trial with full access</p>
+                            </div>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-aqua-teal mr-3"></i>
+                                    <span>No credit card required</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-aqua-teal mr-3"></i>
+                                    <span>Full feature access</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-aqua-teal mr-3"></i>
+                                    <span>24/7 support included</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-aqua-teal mr-3"></i>
+                                    <span>Easy setup in 9 minutes</span>
+                                </div>
+                            </div>
+                            
+                            <form id="trial-form" onsubmit="startTrial(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Work Email *</label>
+                                    <input type="email" required class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base" placeholder="admin@company.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Company Name *</label>
+                                    <input type="text" required class="w-full p-3 rounded-lg glassmorphism focus:glow-border outline-none text-base" placeholder="Your Company">
+                                </div>
+                                <button type="submit" class="w-full bg-mint-blue hover:bg-aqua-teal text-white py-3 rounded-lg font-medium transition-all pulse-glow">
+                                    Start Free Trial
+                                </button>
+                            </form>
+                            
+                            <div id="trial-confirmation" class="hidden mt-6 p-6 glassmorphism rounded-lg text-center">
+                                <i class="fas fa-rocket text-mint-blue text-4xl mb-4"></i>
+                                <h4 class="text-lg font-semibold mb-2">Trial Started!</h4>
+                                <p class="text-sm opacity-80">Check your email for setup instructions. Your 14-day trial begins now!</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mock Calendar -->
+                    <div id="demo-calendar" class="hidden mt-12 glassmorphism p-8 rounded-2xl max-w-2xl mx-auto">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Available Demo Slots</h3>
+                        <div class="calendar-grid mb-4">
+                            <div class="text-center font-medium p-2">Sun</div>
+                            <div class="text-center font-medium p-2">Mon</div>
+                            <div class="text-center font-medium p-2">Tue</div>
+                            <div class="text-center font-medium p-2">Wed</div>
+                            <div class="text-center font-medium p-2">Thu</div>
+                            <div class="text-center font-medium p-2">Fri</div>
+                            <div class="text-center font-medium p-2">Sat</div>
+                            <!-- Calendar days -->
+                            <div class="p-2 text-center opacity-50">1</div>
+                            <div class="p-2 text-center opacity-50">2</div>
+                            <div class="p-2 text-center cursor-pointer hover:bg-aqua-teal hover:text-white rounded transition-all">3</div>
+                            <div class="p-2 text-center cursor-pointer hover:bg-aqua-teal hover:text-white rounded transition-all">4</div>
+                            <div class="p-2 text-center cursor-pointer hover:bg-aqua-teal hover:text-white rounded transition-all">5</div>
+                            <div class="p-2 text-center cursor-pointer hover:bg-aqua-teal hover:text-white rounded transition-all">6</div>
+                            <div class="p-2 text-center opacity-50">7</div>
+                        </div>
+                        <p class="text-center text-sm opacity-80">Click on an available date to schedule your demo</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Chatbot -->
+    <div class="chatbot">
+        <button onclick="toggleChatbot()" class="w-16 h-16 bg-aqua-teal hover:bg-mint-blue text-white rounded-full shadow-lg transition-all pulse-glow flex items-center justify-center">
+            <i class="fas fa-comment"></i>
+        </button>
+    </div>
+
+    <div id="chatbot-window" class="chatbot-window glassmorphism rounded-2xl overflow-hidden">
+        <div class="bg-aqua-teal text-white p-4 flex justify-between items-center">
+            <h3 class="font-semibold">Osto Support</h3>
+            <button onclick="toggleChatbot()" class="text-white hover:text-gray-200">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="chat-messages" class="p-4 h-80 overflow-y-auto space-y-3">
+            <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">
+                <p class="text-sm">Hi! I'm here to help. Ask me about our cybersecurity solutions, pricing, or schedule a demo.</p>
+            </div>
+        </div>
+        <div class="p-4 border-t border-gray-200 dark:border-gray-600">
+            <div class="flex space-x-2">
+                <input type="text" id="chat-input" placeholder="Type your message..." class="flex-1 p-2 rounded-lg glassmorphism focus:glow-border outline-none text-sm" onkeypress="handleChatKeypress(event)">
+                <button onclick="sendChatMessage()" class="bg-aqua-teal text-white px-4 py-2 rounded-lg hover:bg-mint-blue transition-all">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Popup Modal -->
+    <div id="feature-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="glassmorphism rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="text-center">
+                <i id="feature-icon" class="fas fa-brain text-4xl text-aqua-teal mb-4"></i>
+                <h3 id="feature-title" class="text-2xl font-bold mb-4">Feature Details</h3>
+                <p id="feature-description" class="text-sm opacity-80 mb-6">Detailed information about this feature.</p>
+                <button onclick="closeFeaturePopup()" class="bg-aqua-teal hover:bg-mint-blue text-white px-6 py-3 rounded-lg font-medium transition-all">
+                    Got it!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="glassmorphism rounded-2xl p-8 max-w-2xl w-full mx-4">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-6">Product Demo Video</h3>
+                <div class="bg-gray-800 rounded-lg p-8 mb-6">
+                    <i class="fas fa-play-circle text-6xl text-aqua-teal mb-4"></i>
+                    <p class="text-white">Demo video would play here</p>
+                    <p class="text-sm text-gray-400 mt-2">Duration: 5:30</p>
+                </div>
+                <button onclick="closeVideoModal()" class="bg-aqua-teal hover:bg-mint-blue text-white px-6 py-3 rounded-lg font-medium transition-all">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Management
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // Initialize theme
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+            
+            // Update navigation active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('nav-active');
+            });
+            document.querySelector(`[data-page="${pageId}"]`).classList.add('nav-active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Dynamic subtitle typing effect
+        const subtitles = [
+            "AI-Powered Insights",
+            "Seamless Collaboration", 
+            "Enterprise-Grade Security",
+            "Real-time Analytics",
+            "Global Cloud Access"
+        ];
+        let currentSubtitle = 0;
+
+        function updateSubtitle() {
+            const element = document.getElementById('dynamic-subtitle');
+            if (element) {
+                element.textContent = subtitles[currentSubtitle];
+                currentSubtitle = (currentSubtitle + 1) % subtitles.length;
+            }
+        }
+
+        setInterval(updateSubtitle, 3000);
+
+        // Feature popup
+        function showFeaturePopup(feature) {
+            const features = {
+                ai: {
+                    icon: 'fas fa-brain',
+                    title: 'AI-Driven Personalization',
+                    description: 'Our advanced AI engine learns from your security patterns and automatically adapts protection strategies to your unique environment.'
+                },
+                analytics: {
+                    icon: 'fas fa-chart-line',
+                    title: 'Real-time Analytics',
+                    description: 'Get instant insights into your security posture with live dashboards, threat intelligence feeds, and predictive analytics.'
+                },
+                security: {
+                    icon: 'fas fa-shield-alt',
+                    title: 'Zero-Trust Security',
+                    description: 'Implement never trust, always verify architecture with continuous verification and least-privilege access controls.'
+                },
+                cloud: {
+                    icon: 'fas fa-cloud',
+                    title: 'Global Cloud Access',
+                    description: 'Secure access to your applications and data from anywhere in the world with our global cloud infrastructure.'
+                }
+            };
+            
+            const featureData = features[feature];
+            document.getElementById('feature-icon').className = featureData.icon + ' text-4xl text-aqua-teal mb-4';
+            document.getElementById('feature-title').textContent = featureData.title;
+            document.getElementById('feature-description').textContent = featureData.description;
+            document.getElementById('feature-modal').classList.remove('hidden');
+        }
+
+        function closeFeaturePopup() {
+            document.getElementById('feature-modal').classList.add('hidden');
+        }
+
+        // Video modal
+        function showVideoModal() {
+            document.getElementById('video-modal').classList.remove('hidden');
+        }
+
+        function closeVideoModal() {
+            document.getElementById('video-modal').classList.add('hidden');
+        }
+
+        // Pricing toggle
+        function togglePricing(period) {
+            const monthlyElements = document.querySelectorAll('.monthly-price');
+            const yearlyElements = document.querySelectorAll('.yearly-price');
+            const monthlyToggle = document.getElementById('monthly-toggle');
+            const yearlyToggle = document.getElementById('yearly-toggle');
+            
+            if (period === 'monthly') {
+                monthlyElements.forEach(el => el.classList.remove('hidden'));
+                yearlyElements.forEach(el => el.classList.add('hidden'));
+                monthlyToggle.classList.add('bg-aqua-teal', 'text-white');
+                yearlyToggle.classList.remove('bg-aqua-teal', 'text-white');
+            } else {
+                monthlyElements.forEach(el => el.classList.add('hidden'));
+                yearlyElements.forEach(el => el.classList.remove('hidden'));
+                yearlyToggle.classList.add('bg-aqua-teal', 'text-white');
+                monthlyToggle.classList.remove('bg-aqua-teal', 'text-white');
+            }
+        }
+
+        // Demo scheduling
+        function scheduleDemo(event) {
+            event.preventDefault();
+            document.getElementById('demo-form').classList.add('hidden');
+            document.getElementById('demo-confirmation').classList.remove('hidden');
+        }
+
+        // Free trial
+        function startTrial(event) {
+            event.preventDefault();
+            document.getElementById('trial-form').classList.add('hidden');
+            document.getElementById('trial-confirmation').classList.remove('hidden');
+        }
+
+        // Security assessment
+        function generateSecurityScore(event) {
+            event.preventDefault();
+            const score = Math.floor(Math.random() * 20) + 70; // Random score between 70-90
+            
+            document.getElementById('score-value').textContent = score;
+            
+            let description = '';
+            if (score >= 85) {
+                description = 'Excellent! Your security posture is strong with minor improvements needed.';
+            } else if (score >= 75) {
+                description = 'Good security foundation with some areas for enhancement.';
+            } else {
+                description = 'Significant security improvements recommended. Schedule a consultation.';
+            }
+            
+            document.getElementById('score-description').textContent = description;
+            document.getElementById('security-score-result').classList.remove('hidden');
+        }
+
+        // Cloud security scan
+        function runSecurityScan() {
+            const recommendations = document.getElementById('ai-recommendations');
+            recommendations.innerHTML = `
+                <div class="glassmorphism p-4 rounded-lg">
+                    <div class="flex items-center">
+                        <i class="fas fa-spinner fa-spin text-aqua-teal mr-3"></i>
+                        <p>Running comprehensive security scan...</p>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                recommendations.innerHTML = `
+                    <div class="glassmorphism p-4 rounded-lg">
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation-triangle text-red-500 mr-3 mt-1"></i>
+                            <div>
+                                <p class="font-medium">High Priority</p>
+                                <p class="text-sm opacity-80">Outdated SSL certificates detected on 3 domains</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glassmorphism p-4 rounded-lg">
+                        <div class="flex items-start">
+                            <i class="fas fa-info-circle text-blue-500 mr-3 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Medium Priority</p>
+                                <p class="text-sm opacity-80">Update firewall rules for improved segmentation</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glassmorphism p-4 rounded-lg">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Scan Complete</p>
+                                <p class="text-sm opacity-80">Overall security posture: Good (87/100)</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }, 3000);
+        }
+
+        // Chatbot functionality
+        function toggleChatbot() {
+            const chatWindow = document.getElementById('chatbot-window');
+            if (chatWindow.style.display === 'none' || chatWindow.style.display === '') {
+                chatWindow.style.display = 'block';
+                chatWindow.classList.add('slide-in');
+            } else {
+                chatWindow.style.display = 'none';
+                chatWindow.classList.remove('slide-in');
+            }
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chat-messages');
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'text-right';
+            userMessage.innerHTML = `
+                <div class="inline-block bg-aqua-teal text-white p-3 rounded-lg max-w-xs">
+                    <p class="text-sm">${message}</p>
+                </div>
+            `;
+            messagesContainer.appendChild(userMessage);
+            
+            input.value = '';
+            
+            // Add bot response
+            setTimeout(() => {
+                const botMessage = document.createElement('div');
+                botMessage.className = 'bg-gray-100 dark:bg-gray-700 p-3 rounded-lg';
+                
+                let response = '';
+                const lowerMessage = message.toLowerCase();
+                
+                if (lowerMessage.includes('pricing') || lowerMessage.includes('cost')) {
+                    response = 'Our pricing starts at $29/month for Basic, $99/month for Pro, and custom pricing for Enterprise. Would you like to schedule a demo to discuss your specific needs?';
+                } else if (lowerMessage.includes('demo') || lowerMessage.includes('schedule')) {
+                    response = 'I\'d be happy to help you schedule a demo! Please visit our Demo page or call us at +1 (555) 123-4567. Our demos typically take 30 minutes and show you exactly how Osto.one can protect your business.';
+                } else if (lowerMessage.includes('security') || lowerMessage.includes('protection')) {
+                    response = 'Osto.one provides comprehensive cybersecurity including endpoint protection, network security, cloud security, and compliance management. We\'re SOC 2 Type II and ISO 27001 certified. What specific security concerns do you have?';
+                } else if (lowerMessage.includes('support') || lowerMessage.includes('help')) {
+                    response = 'We offer 24/7 support for all our customers. You can reach us at help@osto.one or through this chat. Our Pro and Enterprise customers get priority support with guaranteed response times.';
+                } else if (lowerMessage.includes('trial') || lowerMessage.includes('free')) {
+                    response = 'Yes! We offer a 14-day free trial with full access to all features. No credit card required. You can start your trial on our Demo page. Setup takes just 9 minutes!';
+                } else {
+                    response = 'Thanks for your question! For detailed information, please email help@osto.one or schedule a demo with our team. Is there anything specific about our cybersecurity solutions I can help you with?';
+                }
+                
+                botMessage.innerHTML = `<p class="text-sm">${response}</p>`;
+                messagesContainer.appendChild(botMessage);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Network traffic animation
+        function updateNetworkTraffic() {
+            const safeTraffic = document.getElementById('safe-traffic');
+            const blockedTraffic = document.getElementById('blocked-traffic');
+            const suspiciousTraffic = document.getElementById('suspicious-traffic');
+            
+            if (safeTraffic) {
+                safeTraffic.textContent = Math.floor(Math.random() * 100) + 800;
+            }
+            if (blockedTraffic) {
+                blockedTraffic.textContent = Math.floor(Math.random() * 10) + 20;
+            }
+            if (suspiciousTraffic) {
+                suspiciousTraffic.textContent = Math.floor(Math.random() * 8) + 2;
+            }
+        }
+
+        // Update network traffic every 5 seconds
+        setInterval(updateNetworkTraffic, 5000);
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set home as active page
+            showPage('home');
+            
+            // Start animations
+            updateSubtitle();
+            
+            // Add notification popup
+            setTimeout(() => {
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-20 right-4 glassmorphism p-4 rounded-lg shadow-lg z-50 fade-in';
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-bell text-aqua-teal mr-3"></i>
+                        <div>
+                            <p class="font-medium">New Feature Launched! 🚀</p>
+                            <p class="text-sm opacity-80">AI Security Posture Management now available</p>
+                        </div>
+                        <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                document.body.appendChild(notification);
+                
+                // Auto-remove after 5 seconds
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.remove();
+                    }
+                }, 5000);
+            }, 3000);
+        });
+
+        // Smooth scrolling for internal links
+        document.addEventListener('click', function(e) {
+            if (e.target.matches('a[href^="#"]')) {
+                e.preventDefault();
+                const target = document.querySelector(e.target.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+
+        // Add scroll-triggered animations
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.glassmorphism, .feature-item');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('fade-in');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollAnimations);
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('fixed') && (e.target.id === 'feature-modal' || e.target.id === 'video-modal')) {
+                e.target.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
